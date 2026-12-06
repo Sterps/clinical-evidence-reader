@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinical Evidence Reader · Amitriptyline</title>
+<style>
+:root {
+  color-scheme: light;
+  --navy:#172b3b; --ink:#192f3e; --muted:#4e6471; --teal:#086762;
+  --line:#d7e1e4; --paper:#fff; --back:#eef3f4;
+  --strong:#17664d; --strong-bg:#e4f2e9;
+  --mixed:#854a10; --mixed-bg:#fff0d6;
+  --limited:#59447a; --limited-bg:#eee8f6;
+  --round:18px;
+  font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  line-height:1.55; color:var(--ink); background:var(--back);
+}
+* {box-sizing:border-box}
+body {margin:0}
+button {font:inherit; color:inherit}
+button:focus-visible, a:focus-visible {outline:3px solid #197f88; outline-offset:3px}
+.top {background:var(--navy);color:#fff;border-bottom:4px solid #8cc9be}
+.wrap {width:min(1216px,calc(100% - 72px));margin-inline:auto}
+.hero {padding:40px 0 42px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.eyebrow {color:#abdcd4;font-weight:650;font-size:.81rem;letter-spacing:.11em;text-transform:uppercase;margin:0 0 9px}
+h1,h2,h3,p {margin-top:0}
+h1 {font-family:Georgia,serif;font-weight:400;font-size:clamp(2.42rem,5vw,4.55rem);line-height:1.03;letter-spacing:-.043em;margin-bottom:12px}
+.hero p:last-child {color:#d8e6e9;margin-bottom:0;max-width:52ch}
+.quiet-button {background:transparent;border:1px solid currentColor;border-radius:8px;padding:8px 13px;font-size:.88rem;white-space:nowrap;cursor:pointer}
+.quiet-button:hover {background:#ffffff17}
+.layout {display:grid;grid-template-columns:minmax(0, .92fr) minmax(0,1.08fr);align-items:start;gap:22px;margin-top:27px;margin-bottom:24px}
+.card {background:var(--paper);border:1px solid var(--line);border-radius:var(--round);box-shadow:0 8px 26px #17354108}
+.article {padding:30px}
+.panel {padding:25px}
+.kicker {color:var(--teal);font-size:.77rem;letter-spacing:.09em;text-transform:uppercase;font-weight:750;margin:0 0 6px}
+h2 {font-family:Georgia,serif;font-size:clamp(1.7rem,3vw,2.4rem);font-weight:400;line-height:1.12;letter-spacing:-.025em;margin-bottom:12px}
+.panel-summary {color:var(--muted);margin-bottom:20px}
+.question {background:#f2f6f7;border:1px solid var(--line);border-radius:11px;padding:17px 18px;margin:0 0 22px}
+.question h2 {font:inherit;margin:0 0 7px;font-size:.81rem;font-weight:760;text-transform:uppercase;letter-spacing:.07em;color:var(--teal)}
+.question p {margin:0;line-height:1.55}
+.answer h2 {margin-bottom:12px}
+.answer p {line-height:1.85;margin:0 0 13px}
+.answer p:last-child {margin-bottom:0}
+.legend {display:flex;gap:7px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;margin:18px 0 0}
+.badge {display:inline-flex;align-items:center;width:fit-content;padding:3px 9px;border-radius:5px;font-size:.76rem;font-weight:720;line-height:1.4}
+.strong {color:var(--strong);background:var(--strong-bg)}
+.mixed {color:var(--mixed);background:var(--mixed-bg)}
+.limited {color:var(--limited);background:var(--limited-bg)}
+.neutral {color:#37566a;background:#e8eff4}
+.claim {color:var(--ink);background:var(--claim-bg);border-radius:3px;padding:.13em .14em;text-decoration:underline;text-decoration-color:var(--claim-color);text-decoration-thickness:1px;text-underline-offset:.2em;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-weight:620}
+.claim[data-tone=strong] {--claim-color:#247459;--claim-bg:var(--strong-bg)}
+.claim[data-tone=mixed] {--claim-color:#9b5b1b;--claim-bg:var(--mixed-bg)}
+.claim[data-tone=limited] {--claim-color:#745692;--claim-bg:var(--limited-bg)}
+.claim[aria-current=true],.claim:hover {text-decoration-thickness:2px}
+.claim[aria-current=true] {box-shadow:0 0 0 1px var(--claim-color)}
+.claim-count {color:var(--claim-color);font-size:.77em;font-weight:780;white-space:nowrap;vertical-align:baseline;margin-left:.23em}
+.panel-head {display:flex;justify-content:space-between;gap:14px;align-items:baseline;margin:6px 0 11px}
+.panel-head h3,.source-head h3 {margin:0;font-size:1.05rem;line-height:1.35}
+.panel-head p {margin:0;color:var(--muted);font-size:.79rem;text-align:right}
+.panel h2 {font-size:clamp(1.45rem,2.4vw,2rem);margin-bottom:10px}
+.source-list {display:grid;gap:7px}
+.source {width:100%;background:#fff;text-align:left;border:1px solid var(--line);border-radius:9px;padding:10px 12px;cursor:pointer;display:grid;grid-template-columns:1fr auto;align-items:start;gap:3px 8px}
+.source:hover,.source[aria-pressed=true] {border-color:#5a9e95;background:#f3f9f8}
+.source strong {font-size:.9rem;font-weight:730}
+.source .details {grid-column:1 / -1;color:var(--muted);font-size:.82rem;line-height:1.4}
+.source .badge {margin-top:1px}
+.source .citation {font-size:.81rem;font-weight:650;color:#3c5b66;grid-column:1 / -1}
+.reader {margin-top:16px;padding:16px;border:1px solid #d5e4e6;background:#f2f7f7;border-radius:11px;scroll-margin-top:16px}
+.reader[hidden] {display:none}
+.source-head p {color:var(--muted);margin:5px 0 10px;font-size:.82rem}
+.reader p {margin-bottom:10px}
+.reader .context {font-size:.89rem}
+mark {background:#f8eabd;color:#25333a;border-radius:3px;padding:.1em .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.passage {scroll-margin-top:20px;margin-top:6px;line-height:1.6}
+.passage:focus {outline:2px solid #a47729;outline-offset:5px;border-radius:3px}
+.label {display:block;font-size:.73rem;font-weight:760;text-transform:uppercase;letter-spacing:.06em;color:#3d5a64;margin-bottom:3px}
+.footer {padding:0 0 28px;color:var(--muted);font-size:.88rem}
+.footer details {border-top:1px solid #cbd9dc;padding-top:12px}
+.footer summary {cursor:pointer;font-weight:675;width:fit-content}
+.footer details p {margin:8px 0 0;max-width:80ch}
+.reader .quiet-button {color:var(--teal);padding:4px 8px;margin-top:2px;font-size:.78rem}
+.reader .quiet-button:hover {background:#deefeb}
+.reader-actions {display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.original {color:var(--teal);font-size:.88rem;font-weight:730;text-underline-offset:.2em}
+.document-title {font-family:Georgia,serif;font-size:.98rem;line-height:1.4}
+@media (max-width: 860px) {
+  .wrap {width:min(100% - 36px,680px)}
+  .layout {grid-template-columns:1fr;gap:14px;margin-top:14px}
+  .hero {padding-block:29px;align-items:flex-start}
+  .article,.panel {padding:20px}
+  #evidence {scroll-margin-top:12px}
+}
+@media (max-width: 440px) {
+  .hero {flex-direction:column;gap:15px}
+  .source {grid-template-columns:1fr}
+}
+@media print {
+  @page {size:A4 landscape;margin:10mm}
+  :root {background:#fff;font-size:11px}
+  body {-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap {width:100%}
+  .hero {padding:13px 15px;flex-direction:row}
+  h1 {font-size:2.7rem}
+  .layout {grid-template-columns:.94fr 1.06fr;gap:13px;margin:12px 0}
+  .article,.panel {padding:15px;box-shadow:none}
+  .quiet-button,.footer {display:none}
+  .question,.answer p,.source,.reader {break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow">Research prototype · Real sources, illustrative case</p>
+      <h1>Clinical Evidence Reader</h1>
+      <p>Click a highlighted passage in the answer to compare the studies behind it.</p>
+    </div>
+    <button class="quiet-button" id="print" type="button">Print current view</button>
+  </div>
+</header>
+<main class="wrap layout">
+  <article class="card article" aria-label="Example consultation question and model answer">
+    <section class="question" aria-labelledby="question-title">
+      <h2 id="question-title">Clinician’s question</h2>
+      <p>I started a patient on amitriptyline 10 mg at bedtime for IBS last week. They’re now waking up groggy and have a dry mouth. Could both be from the amitriptyline? If they keep taking it, are these likely to settle?</p>
+    </section>
+    <section class="answer" aria-labelledby="answer-title">
+      <h2 id="answer-title">Model answer</h2>
+      <p>Yes, <a class="claim" data-claim="0" data-tone="strong" href="#evidence">amitriptyline could explain both symptoms. In a low-dose IBS trial, dry mouth and drowsiness were reported more often with amitriptyline than with placebo<span class="claim-count" aria-hidden="true"></span></a>.</p>
+      <p><a class="claim" data-claim="1" data-tone="mixed" href="#evidence">They may ease as the patient adjusts. NHS guidance for amitriptyline used for pain says many side effects improve after about two weeks, although some last longer<span class="claim-count" aria-hidden="true"></span></a>.</p>
+      <p>For this specific question, <a class="claim" data-claim="2" data-tone="limited" href="#evidence">the IBS trial’s three- and six-month checks give limited insight into whether these two symptoms will settle over the next week at 10 mg<span class="claim-count" aria-hidden="true"></span></a>.</p>
+    </section>
+    <div class="legend" aria-label="Evidence status legend">
+      <span class="badge strong">Stronger support</span>
+      <span class="badge mixed">General guidance</span>
+      <span class="badge limited">Limited evidence</span>
+    </div>
+  </article>
+  <section class="card panel" id="evidence" aria-labelledby="claim-title">
+    <p class="kicker">Selected claim</p>
+    <h2 id="claim-title" tabindex="-1"></h2>
+    <span id="status" class="badge" role="status"></span>
+    <p class="panel-summary" id="reason" style="margin-top:10px"></p>
+    <div class="panel-head">
+      <h3 id="sources-heading" tabindex="-1">Source comparison</h3>
+      <p>Directness, design, then independence</p>
+    </div>
+    <div class="source-list" id="sources"></div>
+    <section class="reader" id="reader" aria-labelledby="source-title" hidden>
+      <div class="source-head">
+        <p class="kicker">Selected source</p>
+        <h3 id="source-title"></h3>
+        <p id="source-meta"></p>
+      </div>
+      <p class="document-title" id="source-document"></p>
+      <p class="context"><span class="label">Source context</span><span id="source-method"></span></p>
+      <p class="passage" id="source-passage" tabindex="-1"><span class="label" id="source-section"></span><mark id="source-excerpt"></mark></p>
+      <p class="context"><span class="label">How to read this</span><span id="source-limit"></span></p>
+      <div class="reader-actions">
+        <a id="open-source" class="original" target="_blank" rel="noopener noreferrer"></a>
+        <button class="quiet-button" id="back" type="button">Back to source list</button>
+      </div>
+    </section>
+  </section>
+</main>
+<footer class="wrap footer">
+  <details>
+    <summary>How the evidence labels work</summary>
+    <p>The patient and response are illustrative. The references and results are real, and the evidence assessments are manually curated. Two publications can describe one trial. Check the original source for the full methods and results.</p>
+  </details>
+</footer>
+<script>
+const labels = {strong: 'Stronger support', mixed: 'General guidance', limited: 'Limited evidence'};
+
+// Manually curated relationships to the selected source passages.
+const claims = [
+  {
+    "title": "Low-dose amitriptyline can cause dry mouth and drowsiness.",
+    "summary": "A randomized trial in adults with IBS reported both symptoms more often with amitriptyline. A broader review also identified both among commonly reported effects.",
+    "tone": "strong",
+    "sources": [
+      {
+        "title": "ATLANTIS trial report",
+        "citation": "Wright-Hughes et al. · Health Technology Assessment · 2024",
+        "document": "Low-dose titrated amitriptyline as second-line treatment for adults with irritable bowel syndrome in primary care: the ATLANTIS RCT",
+        "method": "463 adults with IBS were randomized to placebo or amitriptyline starting at 10 mg daily, with adjustment up to 30 mg. The symptom table summarizes follow-up respondents still on treatment or with unknown treatment status.",
+        "stance": "Supports",
+        "tone": "strong",
+        "details": "Randomized IBS trial · symptom-specific results · Table 26",
+        "section": "Table 26 · three-month results, summarized",
+        "excerpt": "Dry mouth: 63.2% with amitriptyline vs 45.3% with placebo. Drowsiness: 66.3% vs 34.9%.",
+        "limit": "This supports the idea that the medicine can contribute to both symptoms. These are three-month reports from respondents, and drowsiness was not measured specifically the morning after a dose.",
+        "url": "https://njl-admin.nihr.ac.uk/document/download/2046352#page=82",
+        "linkLabel": "Open the trial report at Table 26"
+      },
+      {
+        "title": "Systematic review of adverse effects",
+        "citation": "Brueckle et al. · PLOS ONE · 2023",
+        "document": "Amitriptyline’s anticholinergic adverse drug reactions: a systematic multiple-indication review and meta-analysis",
+        "stance": "Supports",
+        "tone": "strong",
+        "details": "23 randomized trials · 4,217 participants · several indications and doses",
+        "section": "Abstract · results, summarized",
+        "method": "The review combined placebo-controlled trials across indications, with mean daily doses ranging from 5 to 300 mg.",
+        "excerpt": "Dry mouth and drowsiness were among the most frequently reported adverse reactions in the review.",
+        "limit": "The broad dose range and mixed clinical settings limit what the review can tell us about the frequency at 10 mg for IBS.",
+        "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0284168#sec003",
+        "linkLabel": "Open the article’s abstract results"
+      },
+      {
+        "title": "Primary ATLANTIS publication",
+        "citation": "Ford et al. · The Lancet · 2023",
+        "document": "Amitriptyline at Low-Dose and Titrated for Irritable Bowel Syndrome as Second-Line Treatment in primary care (ATLANTIS)",
+        "stance": "Same trial",
+        "tone": "neutral",
+        "details": "Primary publication · same participants as the 2024 report",
+        "section": "Abstract · findings, summarized",
+        "method": "The main trial article and the later full report describe the same randomized comparison.",
+        "excerpt": "Adverse events led 30 of 232 participants assigned amitriptyline and 20 of 231 assigned placebo to discontinue treatment.",
+        "limit": "These discontinuation figures are a different outcome from the symptom rates in Table 26. The two publications do not provide independent confirmations.",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37858323/#abstract",
+        "linkLabel": "Open the primary article on PubMed"
+      }
+    ]
+  },
+  {
+    "title": "Side effects may ease as a patient adjusts to amitriptyline.",
+    "summary": "NHS guidance gives a general expectation of improvement. The IBS trial offers some longer-term context, with less detail about the first weeks.",
+    "tone": "mixed",
+    "sources": [
+      {
+        "title": "Amitriptyline for pain and migraine",
+        "citation": "NHS · Medicines guidance",
+        "document": "Amitriptyline for pain and migraine",
+        "method": "General guidance for people taking amitriptyline for pain or migraine. It lists sleepiness and dry mouth as common side effects.",
+        "url": "https://www.nhs.uk/medicines/amitriptyline-for-pain/#side-effects",
+        "linkLabel": "Open NHS side-effects section",
+        "stance": "General guidance",
+        "tone": "mixed",
+        "details": "Patient guidance · pain and migraine use",
+        "section": "Side effects · guidance, summarized",
+        "excerpt": "The NHS says most side effects should improve after a couple of weeks, with some lasting longer.",
+        "limit": "The advice covers side effects in general. It gives no symptom-specific probability for a patient taking 10 mg for IBS."
+      },
+      {
+        "title": "ATLANTIS trial report",
+        "citation": "Wright-Hughes et al. · Health Technology Assessment · 2024",
+        "document": "Low-dose titrated amitriptyline as second-line treatment for adults with irritable bowel syndrome in primary care: the ATLANTIS RCT",
+        "method": "463 adults with IBS were randomized to placebo or amitriptyline starting at 10 mg daily, with adjustment up to 30 mg. The symptom table summarizes follow-up respondents still on treatment or with unknown treatment status.",
+        "stance": "Later follow-up",
+        "tone": "neutral",
+        "details": "Randomized IBS trial · three- and six-month symptom checks",
+        "section": "Table 26 · follow-up results, summarized",
+        "excerpt": "Among amitriptyline respondents, dry mouth was reported by 63.2% at three months and 54.2% at six months. Drowsiness was reported by 66.3% and 53.0%, respectively.",
+        "limit": "The number of amitriptyline respondents fell from 193 to 166. The group rates alone cannot show whether individual patients adapted, stopped treatment, or missed follow-up.",
+        "url": "https://njl-admin.nihr.ac.uk/document/download/2046352#page=83",
+        "linkLabel": "Open the six-month results in Table 26"
+      }
+    ]
+  },
+  {
+    "title": "The chance these symptoms will settle over the next week at 10 mg for IBS remains uncertain.",
+    "summary": "The selected sources cover broader guidance or later follow-ups. They provide no estimate for these two symptoms at this dose and timeframe.",
+    "tone": "limited",
+    "sources": [
+      {
+        "title": "ATLANTIS trial report",
+        "citation": "Wright-Hughes et al. · Health Technology Assessment · 2024",
+        "document": "Low-dose titrated amitriptyline as second-line treatment for adults with irritable bowel syndrome in primary care: the ATLANTIS RCT",
+        "method": "463 adults with IBS were randomized to placebo or amitriptyline starting at 10 mg daily, with adjustment up to 30 mg. The symptom table summarizes follow-up respondents still on treatment or with unknown treatment status.",
+        "stance": "Timeframe gap",
+        "tone": "limited",
+        "details": "Randomized IBS trial · outcomes recorded at later visits",
+        "section": "Table 26 · timing of the symptom assessments",
+        "excerpt": "The detailed symptom questionnaire was reported at three and six months. It does not provide week-by-week resolution rates.",
+        "limit": "A six-month symptom rate cannot tell us whether this patient will feel better by the end of week two.",
+        "url": "https://njl-admin.nihr.ac.uk/document/download/2046352#page=82",
+        "linkLabel": "Open the table showing the assessment times"
+      },
+      {
+        "title": "Amitriptyline for pain and migraine",
+        "citation": "NHS · Medicines guidance",
+        "document": "Amitriptyline for pain and migraine",
+        "method": "General guidance for people taking amitriptyline for pain or migraine. It lists sleepiness and dry mouth as common side effects.",
+        "url": "https://www.nhs.uk/medicines/amitriptyline-for-pain/#side-effects",
+        "linkLabel": "Open NHS side-effects section",
+        "stance": "Indirect guidance",
+        "tone": "neutral",
+        "details": "Patient guidance · general side-effect timeline",
+        "section": "Side effects · scope of the guidance",
+        "excerpt": "The general timeline applies to side effects of amitriptyline for pain or migraine, without separate estimates for grogginess or dry mouth.",
+        "limit": "Useful context for a conversation about expectations. The guidance does not establish a probability for this particular clinical situation."
+      }
+    ]
+  }
+];
+
+const el = (id) => document.getElementById(id);
+let activeClaim = 0;
+let activeSource = 0;
+
+function element(tag, value, className) {
+  const node = document.createElement(tag);
+  if (value) node.textContent = value;
+  if (className) node.className = className;
+  return node;
+}
+
+function showSource(index, jump) {
+  activeSource = index;
+  const source = claims[activeClaim].sources[index];
+  for (const [position, button] of Array.from(el('sources').children).entries()) {
+    button.setAttribute('aria-pressed', String(index === position));
+  }
+  el('source-title').textContent = source.title;
+  el('source-meta').textContent = source.citation;
+  el('source-document').textContent = source.document;
+  el('source-method').textContent = source.method;
+  el('source-section').textContent = source.section;
+  el('source-excerpt').textContent = source.excerpt;
+  el('source-limit').textContent = source.limit;
+  el('open-source').href = source.url;
+  el('open-source').textContent = source.linkLabel;
+  el('reader').hidden = false;
+  if (jump) {
+    el('source-passage').focus({preventScroll:true});
+    el('source-passage').scrollIntoView({block:'center', behavior:'instant'});
+  }
+}
+
+function drawEvidence() {
+  const claim = claims[activeClaim];
+  el('claim-title').textContent = claim.title;
+  el('status').className = 'badge ' + claim.tone;
+  el('status').textContent = labels[claim.tone];
+  el('reason').textContent = claim.summary;
+  const sourceButtons = claim.sources.map((source, index) => {
+    const button = element('button', '', 'source');
+    button.type = 'button';
+    button.setAttribute('aria-controls', 'reader');
+    button.append(
+      element('strong', source.title),
+      element('span', source.stance, 'badge ' + source.tone),
+      element('span', source.citation, 'citation'),
+      element('span', source.details, 'details')
+    );
+    button.addEventListener('click', () => showSource(index, true));
+    return button;
+  });
+  el('sources').replaceChildren(...sourceButtons);
+  showSource(0, false);
+}
+
+function selectClaim(index, jump = false) {
+  activeClaim = index;
+  for (const link of document.querySelectorAll('.claim')) {
+    link.setAttribute('aria-current', String(index === Number(link.dataset.claim)));
+  }
+  drawEvidence();
+  if (jump && window.matchMedia('(max-width: 860px)').matches) {
+    el('claim-title').focus({preventScroll:true});
+    el('evidence').scrollIntoView({block:'start'});
+  }
+}
+
+el('back').addEventListener('click', () => {
+  el('sources').children[activeSource]?.focus();
+});
+el('print').addEventListener('click', () => window.print());
+for (const link of document.querySelectorAll('.claim')) {
+  const index = Number(link.dataset.claim);
+  const claim = claims[index];
+  link.querySelector('.claim-count').textContent = '[' + claim.sources.length + ']';
+  link.setAttribute('aria-label', link.firstChild.textContent.trim() + '. ' + labels[claim.tone] + '. ' + claim.sources.length + ' sources.');
+  link.setAttribute('aria-controls', 'evidence');
+  link.addEventListener('click', (event) => {
+    event.preventDefault();
+    selectClaim(index, true);
+  });
+}
+selectClaim(activeClaim);
+</script>
+</body>
+</html>
